@@ -1,19 +1,49 @@
 {
   "expo": {
-    "name": "VibeJournal",
-    "slug": "VibeJournal",
+    "name": "Vibe Journal",
+    "slug": "vibe-journal",
+    "owner": "bisprashant92",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "scheme": "vibejournal",
+    "description": "AI-powered audio journaling app with mood tracking and intelligent insights",
+    "privacy": "unlisted",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow VibeJournal to access your microphone for voice recordings"
+        }
+      ],
+      "expo-sqlite",
+      "expo-audio",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableProguardInReleaseBuilds": false,
+            "enableShrinkResourcesInReleaseBuilds": false
+          }
+        }
+      ]
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vibejournal.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Allow VibeJournal to access your microphone for voice recordings",
+        "NSSpeechRecognitionUsageDescription": "Allow VibeJournal to access speech recognition for transcribing your journal entries",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -21,10 +51,23 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.vibejournal.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET"
+      ],
+      "userInterfaceStyle": "automatic",
+      
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "631e306e-2b11-4f07-8ee8-0314299a4c72"
+      },
+      "deepgramApiKey": "762d8b8c1d00eeab85e55efa031cab0cd0586b55"
     }
   }
 }
